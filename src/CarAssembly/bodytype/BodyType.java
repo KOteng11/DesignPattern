@@ -1,8 +1,8 @@
-package CarAssembly.bodystyle;
+package CarAssembly.bodytype;
 
 import java.math.BigDecimal;
 
-public interface BodyStyle {
+public interface BodyType {
     String getName();
     String describe();
     BigDecimal getCost();

@@ -1,13 +1,13 @@
-package CarAssembly.bodystyle;
+package CarAssembly.bodytype;
 
 import java.math.BigDecimal;
 
-public class SuvBodyStyle implements BodyStyle{
+public class SuvBodyType implements BodyType {
     private BigDecimal cost;
     private int seats;
     private int doors;
 
-    public SuvBodyStyle(SedanBodyStyleBuilder builder){
+    public SuvBodyType(SedanBodyStyleBuilder builder){
         if (builder.cost.signum() <= 0){
             throw new IllegalArgumentException("Cost must be positive");
         }
@@ -79,8 +79,8 @@ public class SuvBodyStyle implements BodyStyle{
             return this;
         }
 
-        public SuvBodyStyle build(){
-            return new SuvBodyStyle(this);
+        public SuvBodyType build(){
+            return new SuvBodyType(this);
         }
     }
 }

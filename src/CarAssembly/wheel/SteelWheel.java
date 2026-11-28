@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 public class SteelWheel implements Wheel{
     private BigDecimal cost;
     private double sizeInches;
+    private TireType tireType;
 
     public SteelWheel(AbstractWheelBuilder builder){
         if (builder.cost.signum() <= 0){
@@ -15,6 +16,7 @@ public class SteelWheel implements Wheel{
         }
         this.cost = builder.cost;
         this.sizeInches = builder.sizeInches;
+        this.tireType = builder.tireType;
     }
 
     public static AbstractWheelBuilder builder(){
@@ -23,7 +25,7 @@ public class SteelWheel implements Wheel{
 
     @Override
     public String getName() {
-        return "Wheel Type: Steel, " + "Size(inches): " + sizeInches;
+        return "Wheel Type: Steel, " + "Size(inches): " + sizeInches + "in" + ", Tire Type: " + tireType;
     }
 
     @Override
@@ -48,7 +50,7 @@ public class SteelWheel implements Wheel{
 
     @Override
     public WheelType getWheelType() {
-        return null;
+        return WheelType.STEEL;
     }
 
     @Override
@@ -58,12 +60,13 @@ public class SteelWheel implements Wheel{
 
     @Override
     public TireType getTiretype() {
-        return null;
+        return tireType;
     }
 
     public static class AbstractWheelBuilder{
         private BigDecimal cost;
         private double sizeInches;
+        private TireType tireType;
 
         public AbstractWheelBuilder setCost(BigDecimal cost){
             this.cost = cost;
@@ -72,6 +75,11 @@ public class SteelWheel implements Wheel{
 
         public AbstractWheelBuilder setSizeInches(double sizeInches){
             this.sizeInches = sizeInches;
+            return this;
+        }
+
+        public SteelWheel.AbstractWheelBuilder setTireType(TireType tireType){
+            this.tireType = tireType;
             return this;
         }
 

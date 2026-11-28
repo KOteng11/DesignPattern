@@ -28,7 +28,7 @@ public class HybridEngine implements Engine{
 
     @Override
     public String describe() {
-        return getName() + ", cost: $" + getCost();
+        return getName() + ", Cost: $" + getCost();
     }
 
     @Override

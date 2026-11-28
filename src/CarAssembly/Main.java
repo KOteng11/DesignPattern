@@ -1,11 +1,12 @@
 package CarAssembly;
 
-import CarAssembly.bodystyle.SedanBodyStyle;
 import CarAssembly.chassis.*;
 import CarAssembly.engine.*;
+import CarAssembly.interior.BasicInterior;
+import CarAssembly.interior.SeatMaterial;
 import CarAssembly.transmission.*;
 import CarAssembly.wheel.*;
-import CarAssembly.bodystyle.*;
+import CarAssembly.bodytype.*;
 
 import java.math.BigDecimal;
 
@@ -21,15 +22,22 @@ public class Main {
         Transmission  transmission = transmissionFactory.createTransmission();
 
         WheelFactory wheelfactory = new SteelWheelFactory();
-        Wheel wheel = wheelfactory.createWheel();
+        Wheel wheel = wheelfactory.createWheel(TireType.PERFORMANCE);
 
         BodyStyleFactory bodyStyleFactory = new SuvFactory();
-        BodyStyle bodyStyle = bodyStyleFactory.createBodyStyle();
+        BodyType bodyStyle = bodyStyleFactory.createBodyStyle();
+
+        BasicInterior interior = BasicInterior.builder()
+                        .setCost(new BigDecimal("3000"))
+                        .setScreenSizeInches(20)
+                        .setSeatMaterial(SeatMaterial.ALCANTARA)
+                        .build();
 
         System.out.println(engine.describe());
         System.out.println(chassis.describe());
         System.out.println(transmission.describe());
         System.out.println(wheel.describe());
         System.out.println(bodyStyle.describe());
+        System.out.println(interior.describe());
     }
 }

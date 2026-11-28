@@ -1,13 +1,13 @@
-package CarAssembly.bodystyle;
+package CarAssembly.bodytype;
 
 import java.math.BigDecimal;
 
-public class TruckBodyStyle implements BodyStyle{
+public class SedanBodyType implements BodyType {
     private BigDecimal cost;
     private int seats;
     private int doors;
 
-    public TruckBodyStyle(SedanBodyStyleBuilder builder){
+    public SedanBodyType(SedanBodyStyleBuilder builder){
         if (builder.cost.signum() <= 0){
             throw new IllegalArgumentException("Cost must be positive");
         }
@@ -29,7 +29,7 @@ public class TruckBodyStyle implements BodyStyle{
 
     @Override
     public String getName() {
-        return "Body Style: Truck, " + "Doors: " + doors  + " Seats: " + seats;
+        return "Body Style: Sedan, " + "Doors: " + doors  + " Seats: " + seats;
     }
 
     @Override
@@ -79,8 +79,8 @@ public class TruckBodyStyle implements BodyStyle{
             return this;
         }
 
-        public TruckBodyStyle build(){
-            return new TruckBodyStyle(this);
+        public SedanBodyType build(){
+            return new SedanBodyType(this);
         }
     }
 }

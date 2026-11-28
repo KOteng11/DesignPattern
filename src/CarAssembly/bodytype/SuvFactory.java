@@ -1,4 +1,4 @@
-package CarAssembly.bodystyle;
+package CarAssembly.bodytype;
 
 import java.math.BigDecimal;
 
@@ -7,8 +7,8 @@ public class SuvFactory implements BodyStyleFactory{
     private static final int DOORS = 4;
     private static final int SEATS = 5;
 
-    public BodyStyle createBodyStyle(){
-        return SuvBodyStyle.builder()
+    public BodyType createBodyStyle(){
+        return SuvBodyType.builder()
                 .setCost(COST)
                 .setDoors(DOORS)
                 .setSeats(SEATS)
