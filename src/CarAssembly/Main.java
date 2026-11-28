@@ -23,16 +23,13 @@ public class Main {
         WheelFactory wheelfactory = new SteelWheelFactory();
         Wheel wheel = wheelfactory.createWheel();
 
-        BodyStyle bodystyle = SedanBodyStyle.builder()
-                    .setCost(new BigDecimal("6000"))
-                    .setDoors(4)
-                    .setSeats(5)
-                    .build();
+        BodyStyleFactory factory = new BodyStyleFactory();
+        BodyStyle bodyStyle = factory.createBodyStyle(BodyStyleType.SEDAN);
 
         System.out.println(engine.describe());
         System.out.println(chassis.describe());
         System.out.println(transmission.describe());
         System.out.println(wheel.describe());
-        System.out.println(bodystyle.describe());
+        System.out.println(bodyStyle.describe());
     }
 }
