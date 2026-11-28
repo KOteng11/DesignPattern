@@ -23,8 +23,8 @@ public class Main {
         WheelFactory wheelfactory = new SteelWheelFactory();
         Wheel wheel = wheelfactory.createWheel();
 
-        BodyStyleFactory factory = new BodyStyleFactory();
-        BodyStyle bodyStyle = factory.createBodyStyle(BodyStyleType.SEDAN);
+        BodyStyleFactory bodyStyleFactory = new SuvFactory();
+        BodyStyle bodyStyle = bodyStyleFactory.createBodyStyle();
 
         System.out.println(engine.describe());
         System.out.println(chassis.describe());
