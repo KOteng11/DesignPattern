@@ -10,6 +10,7 @@ public class PatrolEngineFactory implements EngineFactory{
         return PetrolEngine.builder()
                 .setCost(COST)
                 .setHorsePower(HORSEPOWER)
+                .setEngineType(EngineType.PETROL)
                 .build();
     }
 }

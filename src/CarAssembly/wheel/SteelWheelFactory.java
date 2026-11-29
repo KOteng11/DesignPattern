@@ -11,6 +11,7 @@ public class SteelWheelFactory implements WheelFactory{
                 .setCost(COST)
                 .setSizeInches(SIZE_INCHES)
                 .setTireType(type)
+                .setWheelType(WheelType.STEEL)
                 .build();
     }
 }

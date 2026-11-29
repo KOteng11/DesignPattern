@@ -12,6 +12,7 @@ public class TruckFactory implements BodyStyleFactory{
                 .setCost(COST)
                 .setDoors(DOORS)
                 .setSeats(SEATS)
+                .setBodyType(BodyStyleType.TRUCK)
                 .build();
     }
 }

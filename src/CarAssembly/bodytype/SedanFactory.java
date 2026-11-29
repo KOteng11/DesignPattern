@@ -12,6 +12,7 @@ public class SedanFactory implements BodyStyleFactory{
                 .setCost(COST)
                 .setDoors(DOORS)
                 .setSeats(SEATS)
+                .setBodyType(BodyStyleType.SEDAN)
                 .build();
     }
 }

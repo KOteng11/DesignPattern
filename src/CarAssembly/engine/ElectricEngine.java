@@ -3,8 +3,9 @@ package CarAssembly.engine;
 import java.math.BigDecimal;
 
 public class ElectricEngine implements Engine{
-    private BigDecimal cost;
-    private int horsePower;
+    private final BigDecimal cost;
+    private final int horsePower;
+    private final EngineType engineType;
 
     public ElectricEngine(EngineBuilder builder){
         if (builder.cost.signum() <= 0){
@@ -15,16 +16,16 @@ public class ElectricEngine implements Engine{
         }
         this.cost = builder.cost;
         this.horsePower = builder.horsePower;
+        this.engineType = builder.engineType;
     }
 
     public static EngineBuilder builder(){
         return new EngineBuilder();
     }
 
-
     @Override
     public String getName() {
-        return "Engine Type: Electric, " + "Horsepower: " + horsePower + " hp";
+        return "Engine Type: " + engineType.getLabel() + ", Horsepower: " + horsePower + " hp";
     }
 
     @Override
@@ -39,7 +40,7 @@ public class ElectricEngine implements Engine{
 
     @Override
     public EngineType getEngineType(){
-        return EngineType.ELECTRIC;
+        return EngineType.DIESEL;
     }
 
     @Override
@@ -55,6 +56,8 @@ public class ElectricEngine implements Engine{
     public static class EngineBuilder{
         private BigDecimal cost;
         private int horsePower;
+        private EngineType engineType;
+
 
         private EngineBuilder(){}
 
@@ -65,6 +68,11 @@ public class ElectricEngine implements Engine{
 
         public EngineBuilder setHorsePower(int horsePower) {
             this.horsePower = horsePower;
+            return this;
+        }
+
+        public EngineBuilder setEngineType(EngineType engineType){
+            this.engineType = engineType;
             return this;
         }
 

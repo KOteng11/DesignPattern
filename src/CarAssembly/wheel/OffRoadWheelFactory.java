@@ -7,10 +7,11 @@ public class OffRoadWheelFactory implements WheelFactory{
     private static final double SIZE_INCHES = 16.30;
 
     public Wheel createWheel(TireType type){
-        return SteelWheel.builder()
+        return OffRoadWheel.builder()
                 .setCost(COST)
                 .setSizeInches(SIZE_INCHES)
                 .setTireType(type)
+                .setWheelType(WheelType.OFF_ROAD)
                 .build();
     }
 }

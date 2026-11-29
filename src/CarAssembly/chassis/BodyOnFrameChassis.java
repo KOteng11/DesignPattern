@@ -2,12 +2,13 @@ package CarAssembly.chassis;
 
 import java.math.BigDecimal;
 
-public class BodyOnFrame implements Chassis{
-    private double weightKg;
-    private double maxLoadKg;
-    private BigDecimal cost;
+public class BodyOnFrameChassis implements Chassis{
+    private final double weightKg;
+    private final double maxLoadKg;
+    private final BigDecimal cost;
+    private final ChassisType chassisType;
 
-    public BodyOnFrame(ChassisBuilder builder){
+    public BodyOnFrameChassis(ChassisBuilder builder){
         if (builder.weightKg <= 0){
             throw new IllegalArgumentException("Weight must be positive");
         }
@@ -21,6 +22,7 @@ public class BodyOnFrame implements Chassis{
         this.weightKg = builder.weightKg;
         this.maxLoadKg = builder.maxLoadKg;
         this.cost = builder.cost;
+        this.chassisType = builder.chassisType;
     }
 
     public static ChassisBuilder builder(){
@@ -30,12 +32,12 @@ public class BodyOnFrame implements Chassis{
 
     @Override
     public String getName() {
-        return "Chassis Type: Body-On-Frame, " + "Weight: " + weightKg + "kg," + " Max Load: " + maxLoadKg + "kg";
+        return "Chassis Type: " + chassisType.getLabel() + ", Weight: " + weightKg + " kg," + " Max Load: " + maxLoadKg + " kg";
     }
 
     @Override
     public String describe() {
-        return getName() + ", cost: $" + getCost();
+        return getName() + ", Cost: $" + getCost();
     }
 
     @Override
@@ -45,7 +47,7 @@ public class BodyOnFrame implements Chassis{
 
     @Override
     public ChassisType getChassisType() {
-        return ChassisType.BODY_ON_FRAME;
+        return chassisType;
     }
 
     @Override
@@ -67,6 +69,7 @@ public class BodyOnFrame implements Chassis{
         private double weightKg;
         private double maxLoadKg;
         private BigDecimal cost;
+        private ChassisType chassisType;
 
         private ChassisBuilder(){}
 
@@ -94,8 +97,13 @@ public class BodyOnFrame implements Chassis{
             return this;
         }
 
-        public BodyOnFrame build(){
-            return new BodyOnFrame(this);
+        public ChassisBuilder setChassisType(ChassisType chassisType){
+            this.chassisType = chassisType;
+            return this;
+        }
+
+        public BodyOnFrameChassis build(){
+            return new BodyOnFrameChassis(this);
         }
     }
 }

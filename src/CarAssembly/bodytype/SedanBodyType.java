@@ -3,11 +3,12 @@ package CarAssembly.bodytype;
 import java.math.BigDecimal;
 
 public class SedanBodyType implements BodyType {
-    private BigDecimal cost;
-    private int seats;
-    private int doors;
+    private final BigDecimal cost;
+    private final int seats;
+    private final int doors;
+    private final BodyStyleType bodyType;
 
-    public SedanBodyType(SedanBodyStyleBuilder builder){
+    public SedanBodyType(BodyTypeBuilder builder){
         if (builder.cost.signum() <= 0){
             throw new IllegalArgumentException("Cost must be positive");
         }
@@ -21,20 +22,21 @@ public class SedanBodyType implements BodyType {
         this.cost = builder.cost;
         this.seats = builder.seats;
         this.doors = builder.doors;
+        this.bodyType = builder.bodyType;
     }
 
-    public static SedanBodyStyleBuilder builder(){
-        return new SedanBodyStyleBuilder();
+    public static BodyTypeBuilder builder(){
+        return new BodyTypeBuilder();
     }
 
     @Override
     public String getName() {
-        return "Body Style: Sedan, " + "Doors: " + doors  + " Seats: " + seats;
+        return "Body Style: " + bodyType.getLabel() + ", Door: " + doors  + " Seat: " + seats;
     }
 
     @Override
     public String describe() {
-        return getName() + ", cost: $" + getCost();
+        return getName() + ", Cost: $" + getCost();
     }
 
     @Override
@@ -44,7 +46,7 @@ public class SedanBodyType implements BodyType {
 
     @Override
     public BodyStyleType getBodyType() {
-        return BodyStyleType.SEDAN;
+        return bodyType;
     }
 
     @Override
@@ -57,25 +59,31 @@ public class SedanBodyType implements BodyType {
         return doors;
     }
 
-    public static class SedanBodyStyleBuilder{
+    public static class BodyTypeBuilder {
         private BigDecimal cost;
         private int seats;
         private int doors;
+        private BodyStyleType bodyType;
 
-        private SedanBodyStyleBuilder(){}
+        private BodyTypeBuilder(){}
 
-        public SedanBodyStyleBuilder setCost(BigDecimal cost) {
+        public BodyTypeBuilder setCost(BigDecimal cost) {
             this.cost = cost;
             return this;
         }
 
-        public SedanBodyStyleBuilder setSeats(int seats) {
+        public BodyTypeBuilder setSeats(int seats) {
             this.seats = seats;
             return this;
         }
 
-        public SedanBodyStyleBuilder setDoors(int doors) {
+        public BodyTypeBuilder setDoors(int doors) {
             this.doors = doors;
+            return this;
+        }
+
+        public BodyTypeBuilder setBodyType(BodyStyleType bodyType){
+            this.bodyType = bodyType;
             return this;
         }
 

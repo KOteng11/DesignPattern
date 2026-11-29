@@ -11,6 +11,7 @@ public class ElectricEngineFactory implements EngineFactory {
         return ElectricEngine.builder()
                 .setCost(COST)
                 .setHorsePower(HORSEPOWER)
+                .setEngineType(EngineType.ELECTRIC)
                 .build();
     }
 }

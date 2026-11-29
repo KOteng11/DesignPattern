@@ -10,6 +10,7 @@ public class DieselEngineFactory implements EngineFactory{
         return DieselEngine.builder()
                 .setCost(COST)
                 .setHorsePower(HORSEPOWER)
+                .setEngineType(EngineType.DIESEL)
                 .build();
     }
 }

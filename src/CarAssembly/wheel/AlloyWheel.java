@@ -3,11 +3,12 @@ package CarAssembly.wheel;
 import java.math.BigDecimal;
 
 public class AlloyWheel implements Wheel{
-    private BigDecimal cost;
-    private double sizeInches;
-    private TireType tireType;
+    private final BigDecimal cost;
+    private final double sizeInches;
+    private final TireType tireType;
+    private final WheelType wheelType;
 
-    public AlloyWheel(AbstractWheelBuilder builder){
+    public AlloyWheel(WheelBuilder builder){
         if (builder.cost.signum() <= 0){
             throw new IllegalArgumentException("Cost must be positive");
         }
@@ -17,27 +18,22 @@ public class AlloyWheel implements Wheel{
         this.cost = builder.cost;
         this.sizeInches = builder.sizeInches;
         this.tireType = builder.tireType;
+        this.wheelType = builder.wheelType;
     }
 
-    public static AbstractWheelBuilder builder(){
-        return new AbstractWheelBuilder();
+    public static WheelBuilder builder(){
+        return new WheelBuilder();
     }
 
     @Override
     public String getName() {
-        return "Wheel Type: Alloy, " + "Size(inches): " + sizeInches + "in" + ", Tire Type: " + tireType;
+        return "Wheel Type: " + wheelType.getLabel() + ", Size: " + sizeInches + " in" + ", Tire Type: " +
+                tireType.getLabel();
     }
 
     @Override
     public String describe() {
         return getName() + ", Cost: $" + cost;
-    }
-
-    public void setCost(BigDecimal cost){
-        if (cost.signum() <= 0){
-            throw new IllegalArgumentException("Cost must be positive");
-        }
-        this.cost = cost;
     }
 
     @Override
@@ -63,23 +59,29 @@ public class AlloyWheel implements Wheel{
         return tireType;
     }
 
-    public static class AbstractWheelBuilder{
+    public static class WheelBuilder {
         private BigDecimal cost;
         private double sizeInches;
         private TireType tireType;
+        private WheelType wheelType;
 
-        public AbstractWheelBuilder setCost(BigDecimal cost){
+        public WheelBuilder setCost(BigDecimal cost){
             this.cost = cost;
             return this;
         }
 
-        public AbstractWheelBuilder setSizeInches(double sizeInches){
+        public WheelBuilder setSizeInches(double sizeInches){
             this.sizeInches = sizeInches;
             return this;
         }
 
-        public AbstractWheelBuilder setTireType(TireType tireType){
+        public WheelBuilder setTireType(TireType tireType){
             this.tireType = tireType;
+            return this;
+        }
+
+        public WheelBuilder setWheelType(WheelType wheelType){
+            this.wheelType = wheelType;
             return this;
         }
 

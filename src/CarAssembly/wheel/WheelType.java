@@ -1,5 +1,15 @@
 package CarAssembly.wheel;
 
 public enum WheelType {
-    ALLOY, STEEL, OFF_ROAD
+    ALLOY("Alloy"), STEEL("Steel"), OFF_ROAD("Off-road");
+
+    private final String label;
+
+    WheelType(String label){
+        this.label = label;
+    }
+
+    public String getLabel(){
+        return label;
+    }
 }

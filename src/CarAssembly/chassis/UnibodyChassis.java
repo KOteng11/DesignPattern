@@ -2,12 +2,13 @@ package CarAssembly.chassis;
 
 import java.math.BigDecimal;
 
-public class Unibody implements Chassis{
-    private double weightKg;
-    private double maxLoadKg;
-    private BigDecimal cost;
+public class UnibodyChassis implements Chassis{
+    private final double weightKg;
+    private final double maxLoadKg;
+    private final BigDecimal cost;
+    private final ChassisType chassisType;
 
-    public Unibody(ChassisBuilder builder){
+    public UnibodyChassis(ChassisBuilder builder){
         if (builder.weightKg <= 0){
             throw new IllegalArgumentException("Weight must be positive");
         }
@@ -21,6 +22,7 @@ public class Unibody implements Chassis{
         this.weightKg = builder.weightKg;
         this.maxLoadKg = builder.maxLoadKg;
         this.cost = builder.cost;
+        this.chassisType = builder.chassisType;
     }
 
     public static ChassisBuilder builder(){
@@ -30,12 +32,12 @@ public class Unibody implements Chassis{
 
     @Override
     public String getName() {
-        return "Chassis Type: Unibody, " + "Weight: " + weightKg + "kg," + " Max Load: " + maxLoadKg + "kg";
+        return "Chassis Type: " + chassisType.getLabel() + ", Weight: " + weightKg + " kg," + " Max Load: " + maxLoadKg + " kg";
     }
 
     @Override
     public String describe() {
-        return getName() + ", cost: $" + getCost();
+        return getName() + ", Cost: $" + getCost();
     }
 
     @Override
@@ -45,7 +47,7 @@ public class Unibody implements Chassis{
 
     @Override
     public ChassisType getChassisType() {
-        return ChassisType.UNIBODY;
+        return chassisType;
     }
 
     @Override
@@ -67,6 +69,7 @@ public class Unibody implements Chassis{
         private double weightKg;
         private double maxLoadKg;
         private BigDecimal cost;
+        private ChassisType chassisType;
 
         private ChassisBuilder(){}
 
@@ -94,8 +97,13 @@ public class Unibody implements Chassis{
             return this;
         }
 
-        public Unibody build(){
-            return new Unibody(this);
+        public ChassisBuilder setChassisType(ChassisType chassisType){
+            this.chassisType = chassisType;
+            return this;
+        }
+
+        public UnibodyChassis build(){
+            return new UnibodyChassis(this);
         }
     }
 }

@@ -12,6 +12,7 @@ public class SuvFactory implements BodyStyleFactory{
                 .setCost(COST)
                 .setDoors(DOORS)
                 .setSeats(SEATS)
+                .setBodyType(BodyStyleType.SUV)
                 .build();
     }
 }

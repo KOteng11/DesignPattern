@@ -8,10 +8,11 @@ public class BodyOnFrameFactory implements ChassisFactory{
     private static final double MAX_LOAD_KG = 240.78;
 
     public Chassis createChassis(){
-        return BodyOnFrame.builder()
+        return BodyOnFrameChassis.builder()
                 .setCost(COST)
                 .setMaxLoadKg(MAX_LOAD_KG)
                 .setWeightKg(WEIGHT_KG)
+                .setChassisType(ChassisType.BODY_ON_FRAME)
                 .build();
     }
 }

@@ -12,6 +12,7 @@ public class HatchBackFactory implements BodyStyleFactory{
                 .setCost(COST)
                 .setDoors(DOORS)
                 .setSeats(SEATS)
+                .setBodyType(BodyStyleType.HATCHBACK)
                 .build();
     }
 }

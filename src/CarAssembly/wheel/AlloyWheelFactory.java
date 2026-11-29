@@ -11,6 +11,7 @@ public class AlloyWheelFactory implements WheelFactory{
                 .setCost(COST)
                 .setSizeInches(SIZE_INCHES)
                 .setTireType(type)
+                .setWheelType(WheelType.ALLOY)
                 .build();
     }
 }

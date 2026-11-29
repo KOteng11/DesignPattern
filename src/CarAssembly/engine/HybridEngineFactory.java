@@ -10,6 +10,7 @@ public class HybridEngineFactory implements EngineFactory{
         return HybridEngine.builder()
                 .setCost(COST)
                 .setHorsePower(HORSEPOWER)
+                .setEngineType(EngineType.HYBRID)
                 .build();
     }
 }

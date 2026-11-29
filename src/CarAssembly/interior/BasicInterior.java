@@ -3,11 +3,12 @@ package CarAssembly.interior;
 import java.math.BigDecimal;
 
 public class BasicInterior implements CarInterior{
-    private BigDecimal cost;
-    private double screenSizeInches;
-    private SeatMaterial seatMaterial;
+    private final BigDecimal cost;
+    private final double screenSizeInches;
+    private final SeatMaterial seatMaterial;
+    private final TrimLevel trimLevel;
 
-    public BasicInterior(CarInteriorBuilder builder){
+    public BasicInterior(InteriorBuilder builder){
         if (builder.cost.signum() <= 0){
             throw new IllegalArgumentException("Cost must be positive");
         }
@@ -17,22 +18,23 @@ public class BasicInterior implements CarInterior{
         this.cost = builder.cost;
         this.screenSizeInches = builder.screenSizeInches;
         this.seatMaterial = builder.seatMaterial;
+        this.trimLevel = builder.trimLevel;
     }
 
-    public static CarInteriorBuilder builder(){
-        return new CarInteriorBuilder();
+    public static InteriorBuilder builder(){
+        return new InteriorBuilder();
     }
 
 
     @Override
     public String getName() {
-        return "Interior Type: Basic, " + "Screen Size(inches): " + screenSizeInches +
-                " Seat Material: " + seatMaterial;
+        return "Interior Type: " + trimLevel.getLabel() + ", Screen Size: " + screenSizeInches + " in" +
+                ", Seat Material: " + seatMaterial.getLabel();
     }
 
     @Override
     public String describe() {
-        return getName() + ", cost: $" + cost;
+        return getName() + ", Cost: $" + cost;
     }
 
     @Override
@@ -52,28 +54,34 @@ public class BasicInterior implements CarInterior{
 
     @Override
     public TrimLevel getTrimLevel() {
-        return TrimLevel.BASIC;
+        return trimLevel;
     }
 
-    public static class CarInteriorBuilder {
+    public static class InteriorBuilder {
         private BigDecimal cost;
         private double screenSizeInches;
         private SeatMaterial seatMaterial;
+        private TrimLevel trimLevel;
 
-        private CarInteriorBuilder(){}
+        private InteriorBuilder(){}
 
-        public CarInteriorBuilder setCost(BigDecimal cost) {
+        public InteriorBuilder setCost(BigDecimal cost) {
             this.cost = cost;
             return this;
         }
 
-        public CarInteriorBuilder setScreenSizeInches(double screenSizeInches) {
+        public InteriorBuilder setScreenSizeInches(double screenSizeInches) {
             this.screenSizeInches = screenSizeInches;
             return this;
         }
 
-        public CarInteriorBuilder setSeatMaterial(SeatMaterial seatMaterial) {
+        public InteriorBuilder setSeatMaterial(SeatMaterial seatMaterial) {
             this.seatMaterial = seatMaterial;
+            return this;
+        }
+
+        public InteriorBuilder setTrimLevel(TrimLevel trimLevel){
+            this.trimLevel = trimLevel;
             return this;
         }
 

@@ -2,11 +2,11 @@ package CarAssembly;
 
 import CarAssembly.chassis.*;
 import CarAssembly.engine.*;
-import CarAssembly.interior.BasicInterior;
-import CarAssembly.interior.SeatMaterial;
+import CarAssembly.interior.*;
 import CarAssembly.transmission.*;
 import CarAssembly.wheel.*;
 import CarAssembly.bodytype.*;
+import CarAssembly.interior.*;
 
 import java.math.BigDecimal;
 
@@ -21,17 +21,14 @@ public class Main {
         TransmissionFactory transmissionFactory = new ManualFactory();
         Transmission  transmission = transmissionFactory.createTransmission();
 
-        WheelFactory wheelfactory = new SteelWheelFactory();
+        WheelFactory wheelfactory = new AlloyWheelFactory();
         Wheel wheel = wheelfactory.createWheel(TireType.PERFORMANCE);
 
         BodyStyleFactory bodyStyleFactory = new SuvFactory();
         BodyType bodyStyle = bodyStyleFactory.createBodyStyle();
 
-        BasicInterior interior = BasicInterior.builder()
-                        .setCost(new BigDecimal("3000"))
-                        .setScreenSizeInches(20)
-                        .setSeatMaterial(SeatMaterial.ALCANTARA)
-                        .build();
+        InteriorFactory interiorFactory = new BasicFactory();
+        CarInterior interior = interiorFactory.createInterior(SeatMaterial.ALCANTARA);
 
         System.out.println(engine.describe());
         System.out.println(chassis.describe());
