@@ -6,9 +6,6 @@ import CarAssembly.interior.*;
 import CarAssembly.transmission.*;
 import CarAssembly.wheel.*;
 import CarAssembly.bodytype.*;
-import CarAssembly.interior.*;
-
-import java.math.BigDecimal;
 
 public class Main {
     public static void main(String[] args){
@@ -24,8 +21,8 @@ public class Main {
         WheelFactory wheelfactory = new AlloyWheelFactory();
         Wheel wheel = wheelfactory.createWheel(TireType.PERFORMANCE);
 
-        BodyStyleFactory bodyStyleFactory = new SuvFactory();
-        BodyType bodyStyle = bodyStyleFactory.createBodyStyle();
+        BodyTypeFactory bodyTypeFactory = new SuvFactory();
+        BodyType bodyStyle = bodyTypeFactory.createBodyType();
 
         InteriorFactory interiorFactory = new BasicFactory();
         CarInterior interior = interiorFactory.createInterior(SeatMaterial.ALCANTARA);
