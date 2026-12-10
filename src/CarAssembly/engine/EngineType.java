@@ -1,9 +1,13 @@
 package CarAssembly.engine;
 
 public enum EngineType {
-    PETROL("Petrol"), DIESEL("Diesel"), ELECTRIC("Electric"), HYBRID("Hybrid");
+    PETROL_ENGINE("Petrol Engine"),
+    DIESEL_ENGINE("Diesel Engine"),
+    ELECTRIC_ENGINE("Electric Engine"),
+    HYBRID_ENGINE("Hybrid Engine");
 
     private final String label;
+
     EngineType(String label){
         this.label = label;
     }

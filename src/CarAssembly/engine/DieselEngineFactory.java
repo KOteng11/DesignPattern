@@ -2,15 +2,17 @@ package CarAssembly.engine;
 
 import java.math.BigDecimal;
 
-public class DieselEngineFactory implements EngineFactory{
-    private static final int HORSEPOWER = 120;
-    private static final BigDecimal COST = new BigDecimal("2500");
-    @Override
+public record DieselEngineFactory(int horsePower, BigDecimal cost) implements EngineFactory{
+
+    public DieselEngineFactory{
+        Engine.validateSpecs(horsePower, cost);
+    }
+
+    public DieselEngineFactory(){
+        this(200, new BigDecimal("3000"));
+    }
+
     public Engine createEngine(){
-        return DieselEngine.builder()
-                .setCost(COST)
-                .setHorsePower(HORSEPOWER)
-                .setEngineType(EngineType.DIESEL)
-                .build();
+        return new DieselEngine(horsePower, cost);
     }
 }

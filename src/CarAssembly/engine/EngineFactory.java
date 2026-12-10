@@ -1,5 +1,8 @@
 package CarAssembly.engine;
 
-public interface EngineFactory {
-    Engine createEngine();
+import java.math.BigDecimal;
+
+public sealed interface EngineFactory permits DieselEngineFactory, ElectricEngineFactory, HybridEngineFactory,
+                                                PetrolEngineFactory{
+    public Engine createEngine();
 }
