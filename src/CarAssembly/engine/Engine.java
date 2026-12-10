@@ -12,8 +12,14 @@ public sealed interface Engine permits ElectricEngine, DieselEngine, HybridEngin
         }
     }
 
+    default String describe() {
+        return "Engine Name: " + getName() + ", Horsepower: " + horsePower() + " hp"  + ", Cost: $" + cost() + ", isElectric: " +
+                isElectric();
+    }
+
     String getName();
-    String describe();
     EngineType getEngineType();
     boolean isElectric();
+    int horsePower();
+    BigDecimal cost();
 }

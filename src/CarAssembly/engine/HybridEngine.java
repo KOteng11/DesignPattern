@@ -14,12 +14,6 @@ public record HybridEngine(int horsePower, BigDecimal cost) implements Engine{
     }
 
     @Override
-    public String describe() {
-        return "Engine Name: " + getName() + ", Horsepower: " + horsePower + " hp"  + ", Cost: $" + cost + ", isElectric: " +
-                isElectric();
-    }
-
-    @Override
     public EngineType getEngineType() {
         return EngineType.HYBRID_ENGINE;
     }
